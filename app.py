@@ -23,7 +23,7 @@ try:
     SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
     XENDIT_KEY = st.secrets.get("XENDIT_KEY", "")
 
-    supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+    # supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
     # 🔥 DEBUG CONNECTION
     st.write("🔗 Testing Supabase connection...")
@@ -42,17 +42,23 @@ if "login" not in st.session_state:
 # ================= LOGIN =================
 def login_ui():
     st.title("🔐 Login")
+
     u = st.text_input("Username")
     p = st.text_input("Password", type="password")
 
     if st.button("Login"):
-        res = supabase.table("users").select("*").eq("username", u).eq("password", p).execute()
-        if res.data:
+        # 🔥 LOGIN SEMENTARA TANPA SUPABASE
+        if u == "admin" and p == "admin":
             st.session_state.login = True
-            st.session_state.user_data = res.data[0]
+            st.session_state.user_data = {"username": "admin"}
+            st.success("Login berhasil")
             st.rerun()
         else:
             st.error("Login gagal")
+
+# init session
+if "login" not in st.session_state:
+    st.session_state.login = False
 
 if not st.session_state.login:
     login_ui()
