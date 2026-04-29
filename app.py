@@ -1,5 +1,7 @@
 import streamlit as st
 
+st.write("DEBUG URL:", st.secrets.get("SUPABASE_URL"))
+
 # ================= DEBUG START =================
 st.write("🚀 APP STARTED")
 
