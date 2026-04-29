@@ -22,7 +22,14 @@ try:
     SUPABASE_URL = st.secrets["SUPABASE_URL"]
     SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
     XENDIT_KEY = st.secrets.get("XENDIT_KEY", "")
+
     supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+    # 🔥 DEBUG CONNECTION
+    st.write("🔗 Testing Supabase connection...")
+    test = supabase.table("users").select("*").limit(1).execute()
+    st.write("✅ Connection result:", test)
+
 except Exception as e:
     st.error(f"❌ Secrets error: {e}")
     st.stop()
